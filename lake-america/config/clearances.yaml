@@ -1,0 +1,85 @@
+# Manual / external clearance gates. Preflight reads this file:
+#   * any gate with status "failed" fails every build
+#   * the listings generator refuses to emit a clean listings.csv until the
+#     upload-blocking gates (marked gate: upload) are "cleared" — it writes
+#     listings.UNCLEARED.csv and exits non-zero instead.
+#
+# Statuses: cleared | unrun | partial | failed
+# Keep `checked` dates fresh: platform policy and the USPTO register both move.
+
+gates:
+  uspto_class_025:
+    gate: upload
+    status: partial          # live filings FOUND — review before any upload
+    checked: 2026-08-29
+    notes: >
+      2026-08-29 search results: "LAKE AMERICA" Serial 50075823, filed
+      2026-08-27 (EO day), standard characters, Class 025 primary (shirts,
+      sweatshirts, hats...), intent-to-use 1(b), status LIVE / Awaiting
+      Examination — verified against USPTO TSDR
+      (tsdr.uspto.gov/statusview/sn50075823). A second pending "LAKE AMERICA"
+      (Gwr Commerce LLC) surfaced in mirrors, serial/classes not yet
+      verifiable. tmsearch.uspto.gov was proxy-blocked, and mirrors lag 1-2
+      days, so filings from Aug 28-29 are invisible: exhaustive sweep still
+      incomplete — re-run tmsearch directly ~Sept 3 and monthly after.
+      Backdrop: every bare-phrase Gulf of America Class 025 application died
+      on geographic-descriptiveness / ornamental-use refusals, so exclusive
+      rights are unlikely — but Amazon's scanner auto-flags LIVE applications
+      regardless of merit for ~8 months. Practical: keep the phrase
+      decorative (never a store/brand name), document first-use dates, expect
+      possible Amazon rejections. Flip to "cleared" only after Anna reviews
+      and accepts this risk.
+
+  font_licenses:
+    gate: upload
+    status: cleared
+    checked: 2026-08-29
+    notes: >
+      All bundled fonts are Google Fonts under the SIL Open Font License 1.1
+      (commercial use permitted, no attribution required on product). Each
+      family ships with its OFL.txt in assets/fonts/. Logged per design in
+      fonts-manifest.json. No OS-bundled fonts are used anywhere.
+
+  platform_resolution_specs:
+    gate: info
+    status: partial
+    checked: 2026-08-29
+    notes: >
+      Redbubble + TeePublic confirmed against live official help pages
+      2026-08-29 (TeePublic minimum corrected: file must be >=5000x5500 to
+      enable all products; handoff's 2400x3200 was stale). Amazon 4500x5400
+      confirmed only via current secondary guides — official spec page is
+      login-gated. Re-check from a logged-in Merch account before first upload.
+
+  amazon_profanity_policy:
+    gate: info
+    status: partial
+    checked: 2026-08-29
+    notes: >
+      Official policy page login-gated. Secondary consensus 2026: profanity is
+      tolerated on adult-size-only listings but rejects with youth sizes
+      enabled, and always rejects in metadata. We route T05/T06 off Amazon
+      entirely (handoff decision, kept).
+
+  political_content_policy:
+    gate: info
+    status: cleared
+    checked: 2026-08-29
+    notes: >
+      Redbubble Community Guidelines (fetched live): satire/adult language OK
+      if flagged Mature Content; public-interest opinion carved out of
+      defamation policy. TeePublic (fetched live): controversial topics
+      allowed; hard bans only on hate speech / glorified violence / libel.
+      T05 + T06 are flagged mature: true in designs.yaml.
+
+  account_structure:
+    gate: info
+    status: cleared
+    checked: 2026-08-29
+    notes: >
+      CORRECTION to handoff assumption: Redbubble officially permits multiple
+      accounts (combined 30 uploads/day cap; evasion closes all); TeePublic
+      officially permits multiple storefronts under separate accounts and
+      recommends one storefront + albums. Amazon remains one account per
+      person (official wording login-gated; secondary confirms). Strategy
+      unchanged: one shop, segmentation via tags/titles.

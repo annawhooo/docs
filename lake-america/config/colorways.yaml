@@ -1,0 +1,29 @@
+# Colorway token palettes. Layouts reference tokens (ink/muted/accent/accent2),
+# never raw hex, so a palette tweak here re-skins every design.
+#
+# Every design ships in at least `light` + `dark` (enforced by preflight).
+# `full` is an opt-in third variant for designs flagged needs_full_color;
+# full-color designs own their extra hues in their layout params — the tokens
+# below are still used for base ink.
+
+colorways:
+  light:                    # dark ink for white / ash / natural shirts
+    ink:      "#1D1D1B"     # soft black (pure #000 prints harsh)
+    muted:    "#71716D"
+    accent:   "#B31942"     # US flag red (Old Glory red)
+    accent2:  "#0A3161"     # US flag blue (Old Glory blue)
+    preview_shirt: "#EDEAE4"   # contact-sheet background only, never printed
+
+  dark:                     # light ink for black / navy / charcoal shirts
+    ink:      "#F4EFE6"     # warm off-white
+    muted:    "#A5A29B"
+    accent:   "#E24E56"     # lifted red, readable on black
+    accent2:  "#8FB3DA"     # lifted blue, readable on black
+    preview_shirt: "#23252B"
+
+  full:                     # full-color art; shirt-agnostic designs opt in
+    ink:      "#1D1D1B"
+    muted:    "#71716D"
+    accent:   "#B31942"
+    accent2:  "#0A3161"
+    preview_shirt: "#8A93A0"

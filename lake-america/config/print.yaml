@@ -1,0 +1,52 @@
+# Print output specification.
+#
+# VERIFIED 2026-08-29 (see README "Verification status" for sources):
+#   * Amazon Merch standard tee: 4500x5400 px @300dpi transparent PNG, <25MB
+#     (confirmed via current secondary guides; official page is login-gated).
+#   * Redbubble: PNG up to 13500x13500 / 300MB; standard-tee minimum
+#     2400x3200; premium tees 2875x3900; men's graphic 3873x4814.
+#   * TeePublic: handoff's 2400x3200 minimum is STALE. Current uploader:
+#     minimum 1500x1995 ink (excl. transparent padding); file must be at
+#     least 5000x5500 px to enable ALL products.
+#
+# Consequence: master is 5000x6000 (5:6, 300dpi) so every platform file is a
+# DOWNSCALE or pad of the master. Never upscale.
+#   amazon    -> 4500x5400  (exact template; clean 0.9 scale)
+#   teepublic -> 5000x5500  (scaled to fit, transparent-padded horizontally)
+#   redbubble -> 5000x6000  (master as-is; clears all apparel minimums)
+
+master:
+  width: 5000          # px  (16.67 in @ 300 dpi)
+  height: 6000         # px  (20.0 in @ 300 dpi)
+  dpi: 300
+  mode: RGBA           # PNG, transparent background, RGB color
+
+# Safe print area: all ink must sit inside a 12x16 in box centered on the
+# master canvas, inset a further 5% per side. No bleed to edge.
+safe_area:
+  box_inches: [12, 16]
+  inset_ratio: 0.05          # per side, of the box dimension
+  tolerance_px: 8            # preflight slack for antialiased edges
+
+# Per-platform export canvases. Art is scaled to FIT and centered with
+# transparent padding when the aspect differs — never stretched, never cropped,
+# never upscaled. Export honors each design's `platforms:` routing.
+targets:
+  amazon:
+    width: 4500
+    height: 5400
+  teepublic:
+    width: 5000
+    height: 5500
+  redbubble:
+    width: 5000
+    height: 6000
+
+# Pocket-print variants (E08) render the same art into a small square canvas.
+pocket:
+  width: 1800
+  height: 1800
+  art_ratio: 0.86      # art width relative to canvas
+
+previews:
+  thumb_height: 720    # contact-sheet cell height, px

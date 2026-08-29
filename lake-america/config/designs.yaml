@@ -1,0 +1,436 @@
+# One entry per design ID. Config-driven, not hardcoded: adding a town, a
+# variant, or a colorway must not require a code change.
+#
+# Fields:
+#   id/slug/name/phase/genre  identity + naming convention inputs
+#   layout                    module in src/layouts/ (registry key)
+#   colorways                 at least [light, dark]; add full when flagged
+#   needs_full_color          handoff flag for designs needing a 3rd variant
+#   platforms                 export + listings routing (profanity => no amazon)
+#   mature                    Redbubble/TeePublic mature-content flag
+#   seasonal                  optional listing window hint (MM-DD strings)
+#   fonts                     role -> family (logged to fonts-manifest.json)
+#   params                    layout-specific knobs
+#   expand                    fan a template over towns.yaml or an inline list
+#   listing                   title/description/tags for listings.csv
+#     ({TOWN}/{STATE}/{VAR} placeholders resolve during expansion)
+
+designs:
+  # ============================ PHASE 1 — TREND ============================
+  - id: T01
+    slug: five-lakes-america
+    name: "Superior · Michigan · Huron · Erie · AMERICA"
+    phase: 1
+    genre: patriotic
+    layout: stack
+    colorways: [light, dark, full]
+    needs_full_color: true
+    platforms: [redbubble, teepublic, amazon]
+    mature: false
+    fonts: {primary: anton}
+    params:
+      lines:
+        - {text: SUPERIOR, role: muted}
+        - {text: MICHIGAN, role: muted}
+        - {text: HURON, role: muted}
+        - {text: ERIE, role: muted}
+        - {text: AMERICA, role: hero}
+      gap_ratio: 0.24            # inter-line gap vs line height
+      hero_treatment: flag       # full => stars-and-stripes fill; else accent
+    listing:
+      title: "Five Great Lakes — Superior Michigan Huron Erie America"
+      description: >
+        The five Great Lakes, updated for 2026. Superior, Michigan, Huron,
+        Erie... and America. Bold type-only list design for anyone following
+        the great lake renaming.
+      tags: [lake america, great lakes, lake ontario, lake superior,
+             lake michigan, lake huron, lake erie, america, patriotic,
+             funny, 2026, renaming, typography, usa]
+
+  - id: T02
+    slug: ontario-who
+    name: "ONTARIO WHO?"
+    phase: 1
+    genre: college humor
+    layout: big_word
+    colorways: [light, dark]
+    platforms: [redbubble, teepublic, amazon]
+    mature: false
+    fonts: {primary: anton}
+    params:
+      lines:
+        - {text: ONTARIO}
+        - {text: "WHO?"}
+      lake: {mode: outline, width_ratio: 0.62, position: below, stroke_ratio: 0.016}
+    listing:
+      title: "Ontario Who? — Funny Lake America 2026"
+      description: >
+        Ontario who? Never heard of it. Oversized type with the real lake
+        outline for fans of the newest Great Lake name. College-humor cut of
+        the 2026 lake renaming.
+      tags: [lake america, ontario who, lake ontario, funny, college humor,
+             sarcastic, great lakes, 2026, renaming, new york, meme, typography]
+
+  - id: T03
+    slug: fueled-by-canadian-tears
+    name: "FUELED BY CANADIAN TEARS"
+    phase: 1
+    genre: college humor
+    layout: label
+    colorways: [light, dark]
+    platforms: [redbubble, teepublic, amazon]
+    mature: false
+    fonts: {display: alegreyasc, panel: barlow, hero: archivoblack}
+    params:
+      brand: "LAKE AMERICA BOTTLING CO."
+      kicker: "FUELED BY"
+      hero: ["CANADIAN", "TEARS"]
+      volume: "100% NATURAL · 1,640 CUBIC KM"
+      panel:
+        title: "Nutrition Facts"
+        serving:
+          - "Serving Size: 1 Great Lake"
+          - "Servings Per Container: 1 (formerly Canada's)"
+        rows:
+          - ["Total Tears", "100%"]
+          - ["Salt (grief)", "98%"]
+          - ["Maple Syrup", "0%"]
+          - ["Sweetness", "0%"]
+          - ["Bitterness", "100%"]
+          - ["Vitamin Eh", "trace"]
+        footnote: "Not a significant source of apologies."
+      footer:
+        - "BOTTLED AT THE SOURCE · EST. 2026"
+        - "NOT A PRODUCT OF CANADA"
+    listing:
+      title: "Fueled by Canadian Tears — Lake America Parody Label"
+      description: >
+        A bottled-water label parody for the 2026 lake renaming, complete with
+        a full fake nutrition panel. 100% tears, 0% maple syrup, not a
+        significant source of apologies.
+      tags: [lake america, canadian tears, parody label, nutrition facts,
+             funny, college humor, canada, lake ontario, 2026, satire,
+             typography, water label]
+
+  - id: T04
+    slug: not-sorry
+    name: "NOT SORRY"
+    phase: 1
+    genre: college humor
+    layout: big_word
+    colorways: [light, dark]
+    platforms: [redbubble, teepublic, amazon]
+    mature: false
+    fonts: {primary: archivoblack}
+    params:
+      lines:
+        - {text: NOT}
+        - {text: SORRY}
+      emblem: {kind: maple_slash, position: above, width_ratio: 0.40}
+    listing:
+      title: "Not Sorry — Lake America Maple Leaf 2026"
+      description: >
+        Two words, zero apologies. Heavyweight type with a struck-through
+        maple leaf for the great lake renaming of 2026.
+      tags: [lake america, not sorry, maple leaf, canada, funny,
+             college humor, sarcastic, 2026, lake ontario, great lakes,
+             typography, rivalry]
+
+  - id: T05
+    slug: we-bought-the-lake
+    name: "WE BOUGHT THE LAKE, BITCH"
+    phase: 1
+    genre: vulgar
+    layout: big_word
+    colorways: [light, dark]
+    platforms: [redbubble, teepublic]     # profanity: never Amazon (handoff §8.4)
+    mature: true
+    fonts: {primary: anton}
+    params:
+      lake: {mode: outline, width_ratio: 1.0, position: top, stroke_ratio: 0.02}
+      lines:
+        - {text: "WE BOUGHT THE LAKE, BITCH", fit: width}
+      lake_label: "LAKE AMERICA · EST. 2026"
+    listing:
+      title: "We Bought the Lake — Rude Lake America 2026"
+      description: >
+        The real lake outline and a deliberately blunt caption. For people
+        with strong feelings about the sixth Great Lake name. Adult language
+        on the shirt itself.
+      tags: [lake america, rude, adult humor, lake ontario, funny, 2026,
+             great lakes, sarcastic, renaming, new york, typography]
+
+  - id: T06
+    slug: suck-it-ontario
+    name: "SUCK IT, ONTARIO"
+    phase: 1
+    genre: vulgar
+    layout: collegiate
+    colorways: [light, dark]
+    platforms: [redbubble, teepublic]     # crude language: never Amazon
+    mature: true
+    fonts: {primary: graduate, banner: barlowcondensed-bold}
+    params:
+      lines:
+        - {text: SUCK IT}
+        - {text: ONTARIO}
+      banner: "EST. 2026"
+      rules: true
+    listing:
+      title: "Suck It Ontario — Lake America Rivalry 2026"
+      description: >
+        Collegiate block letters, sports-rivalry energy, brand-new lake.
+        Est. 2026. Crude, and not sorry about that either.
+      tags: [lake america, rivalry, college, block letters, funny, rude,
+             lake ontario, 2026, sports style, great lakes, varsity]
+
+  # =========================== PHASE 2 — EVERGREEN =========================
+  - id: E01
+    slug: "lake-america-{TOWN_SLUG}"   # resolved per town on expansion
+    name: "Lake America · {TOWN} {STATE}"
+    phase: 2
+    genre: hyperlocal
+    layout: local
+    colorways: [light, dark]
+    platforms: [redbubble, teepublic, amazon]
+    mature: false
+    fonts: {primary: anton, secondary: barlowcondensed-semibold}
+    expand: towns
+    params:
+      header: "LAKE AMERICA"
+      lake: {mode: outline, width_ratio: 0.98, stroke_ratio: 0.014, marker: town}
+      town_line: "{TOWN}"
+      sub_line: "{STATE_FULL} · {COORDS}"
+    listing:
+      title: "Lake America {TOWN} {STATE} — Hometown Lake Shirt"
+      description: >
+        {TOWN}, {STATE_FULL}, on the shore of Lake America. Clean hometown
+        design with the real lake outline and a star on {TOWN}. For locals,
+        lake rats, and anyone who grew up on this water — whatever it's
+        called this year.
+      tags: [lake america, "{TOWN_LC}", "{TOWN_LC} {STATE_LC}", new york,
+             lake ontario, hometown, lake life, great lakes, shoreline,
+             local pride, upstate new york, lake town]
+
+  - id: E02
+    slug: "lake-america-{VAR_SLUG}"    # resolved per variant on expansion
+    name: "LAKE AMERICA DAD"
+    phase: 2
+    genre: gift
+    layout: big_word
+    colorways: [light, dark]
+    platforms: [redbubble, teepublic, amazon]
+    mature: false
+    fonts: {primary: anton}
+    expand:
+      var: person
+      values:
+        - {value: DAD, slug: dad}
+        - {value: PAPA, slug: papa}
+        - {value: GRANDPA, slug: grandpa}
+        - {value: POPS, slug: pops}
+        - {value: UNCLE, slug: uncle}
+    params:
+      lake: {mode: outline, width_ratio: 0.46, position: above, stroke_ratio: 0.02}
+      lines:
+        - {text: "LAKE AMERICA", size_ratio: 0.42}
+        - {text: "{VAR}"}
+    listing:
+      title: "Lake America {VAR_TITLE} — Lake Life Gift"
+      description: >
+        For the Lake America {VAR_TITLE_LC} who taught you everything about
+        this water. Bold type with the real lake outline. Father's Day,
+        birthdays, or just because the lake got a new name.
+      tags: [lake america, "{VAR_LC}", "lake {VAR_LC}", gift, father's day,
+             lake life, great lakes, lake ontario, fishing, boating,
+             new york, family]
+
+  - id: E03
+    slug: lake-america-brewing
+    name: "Lake America Brewing Co."
+    phase: 2
+    genre: beer humor
+    layout: badge
+    colorways: [light, dark]
+    platforms: [redbubble, teepublic, amazon]
+    mature: false
+    fonts: {display: rye, secondary: alegreyasc, small: barlowcondensed-semibold}
+    params:
+      style: beer
+      ring_top: "LAKE AMERICA"
+      ring_bottom: "BREWING CO."
+      center:
+        est: "EST. 2026"
+        main: "AMERICAN LAGER"
+        sub: "CRISP · COLD · CONTESTED"
+      stats: "ABV 5.0% · IBU 26"
+    listing:
+      title: "Lake America Brewing Co — Fictional Beer Label"
+      description: >
+        Lake America Brewing Co., est. 2026. Crisp, cold, contested. A
+        fictional beer-label badge for lake people who appreciate a cold one
+        and a good geographic controversy.
+      tags: [lake america, brewing, beer, craft beer, fictional brewery,
+             lager, beer label, lake life, great lakes, badge, lake ontario,
+             drinking]
+
+  - id: E04
+    slug: lousy-shirt
+    name: "My parents went to Lake America and all I got was this lousy shirt"
+    phase: 2
+    genre: souvenir kitsch
+    layout: centered_lines
+    colorways: [light, dark]
+    platforms: [redbubble, teepublic, amazon]
+    mature: false
+    fonts: {primary: alegreyasc, hero: archivoblack}
+    params:
+      lines:
+        - {text: "MY PARENTS WENT TO", size: s, font: primary}
+        - {text: "LAKE AMERICA", size: l, font: hero}
+        - {text: "AND ALL I GOT WAS", size: s, font: primary}
+        - {text: "THIS LOUSY T-SHIRT", size: m, font: primary}
+      frame: true
+    listing:
+      title: "My Parents Went to Lake America Lousy Shirt Souvenir"
+      description: >
+        My parents went to Lake America and all I got was this lousy t-shirt.
+        The classic souvenir format, faithfully reproduced for a lake that is
+        brand new and extremely old at the same time.
+      tags: [lake america, souvenir, lousy shirt, retro, kitsch, funny,
+             vacation, lake ontario, great lakes, classic, tourist, gift]
+
+  - id: E05
+    slug: i-survived
+    name: "I SURVIVED LAKE AMERICA"
+    phase: 2
+    genre: souvenir kitsch
+    layout: distressed
+    colorways: [light, dark]
+    platforms: [redbubble, teepublic, amazon]
+    mature: false
+    fonts: {primary: anton, small: barlowcondensed-semibold}
+    params:
+      lines:
+        - {text: "I SURVIVED", size: m}
+        - {text: "LAKE AMERICA", size: l}
+        - {text: "EST. 2026", size: s, spaced: true}
+      rules: true
+      distress: 0.55
+    listing:
+      title: "I Survived Lake America Est 2026 — Distressed"
+      description: >
+        I survived Lake America. Est. 2026. Distressed souvenir type for
+        surviving lake-effect snow, six-foot waves, and one federal renaming.
+      tags: [lake america, i survived, souvenir, distressed, vintage, funny,
+             lake ontario, great lakes, 2026, lake effect, new york, kitsch]
+
+  - id: E06
+    slug: ice-fishing
+    name: "LAKE AMERICA ICE FISHING"
+    phase: 2
+    genre: ice fishing
+    layout: distressed
+    colorways: [light, dark]
+    platforms: [redbubble, teepublic, amazon]
+    mature: false
+    seasonal: {list_from: "11-01", list_to: "02-28"}
+    fonts: {primary: anton, small: barlowcondensed-semibold}
+    params:
+      lines:
+        - {text: "LAKE AMERICA", size: l}
+        - {text: "ICE FISHING", size: l}
+        - {text: "HARD WATER SEASON · EST. 2026", size: s, spaced: true}
+      rules: true
+      distress: 0.45
+    listing:
+      title: "Lake America Ice Fishing — Hard Water Season"
+      description: >
+        Lake America ice fishing. Hard water season, est. 2026. Distressed
+        type for the people drilling holes in the newest Great Lake all
+        winter. List November through February.
+      tags: [lake america, ice fishing, hard water, winter, fishing,
+             angler, lake ontario, great lakes, new york, jigging, perch,
+             distressed]
+
+  - id: E07
+    slug: retro-grid
+    name: "Lake America — retro grid"
+    phase: 2
+    genre: retro
+    layout: retro
+    colorways: [light, dark, full]
+    needs_full_color: true
+    platforms: [redbubble, teepublic, amazon]
+    mature: false
+    fonts: {display: righteous, small: barlowcondensed-semibold}
+    params:
+      title: "LAKE AMERICA"
+      sub: "EST. 2026 · 43.7° N"
+      sun_ratio: 0.58
+      grid_rows: 9
+      halftone: true
+    listing:
+      title: "Lake America Retro 80s Sunset Grid"
+      description: >
+        Lake America in full 80s retrowave: sunset grid, chrome type,
+        halftone fade. The newest Great Lake, rendered like it's 1986.
+      tags: [lake america, retro, 80s, synthwave, vaporwave, sunset grid,
+             chrome, neon, vintage, great lakes, lake ontario, retrowave]
+
+  - id: E08
+    slug: local-2026
+    name: "LAKE AMERICA · LOCAL 2026"
+    phase: 2
+    genre: trades
+    layout: badge
+    colorways: [light, dark]
+    platforms: [redbubble, teepublic, amazon]
+    mature: false
+    fonts: {display: alfaslabone, secondary: barlowcondensed-bold, small: barlowcondensed-semibold}
+    variants: [standard, pocket]        # left-chest pocket + large back print
+    params:
+      style: union
+      ring_top: "LAKE AMERICA"
+      ring_bottom: "THE SIXTH GREAT LAKE"
+      center:
+        main: "LOCAL"
+        num: "2026"
+      stats: "CHARTERED ON THE WATER"
+    listing:
+      title: "Lake America Local 2026 — Union Patch Style"
+      description: >
+        Lake America, Local 2026. Union-patch styling for the trades on the
+        sixth Great Lake — no fine print, no dues. Pocket-print and full-back
+        versions included.
+      tags: [lake america, local 2026, union style, trades, blue collar,
+             patch, workwear, great lakes, lake ontario, badge, laborer,
+             new york]
+
+  - id: E09
+    slug: since-1812
+    name: "Lake America 1812"
+    phase: 2
+    genre: veteran
+    layout: badge
+    colorways: [light, dark]
+    platforms: [redbubble, teepublic, amazon]
+    mature: false
+    fonts: {display: alfaslabone, secondary: barlowcondensed-bold, small: barlowcondensed-semibold}
+    params:
+      style: patch
+      shape: shield
+      top_band: "LAKE AMERICA"
+      center: {num: "1812"}
+      stars: 3
+      ribbon: "DEFENDING THE LAKE SINCE 1812"
+    listing:
+      title: "Lake America 1812 — Naval Heritage Patch Style"
+      description: >
+        Defending the lake since 1812. Unit-patch styling honoring the real
+        War of 1812 naval history on this water — Sackets Harbor, Oswego, and
+        the shipyards that held the lake. Styled like a patch; affiliated
+        with no actual agency or unit.
+      tags: [lake america, 1812, war of 1812, naval history, veteran,
+             military style, patch, sackets harbor, great lakes, heritage,
+             lake ontario, history]

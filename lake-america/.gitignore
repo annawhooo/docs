@@ -1,0 +1,6 @@
+# rendered output — regenerate with `make render` (deterministic)
+out/
+# procedural texture cache — generators in src/textures.py are the source
+assets/textures/
+__pycache__/
+*.pyc

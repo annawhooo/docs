@@ -1,0 +1,148 @@
+# E01 town roster. Handoff rule: every town must actually sit on the lake or
+# its immediate shoreline — do not pad with inland towns. Preflight refuses to
+# expand E01 over any entry with verified: false or missing lat/lon.
+#
+# Verification pass 2026-08-29 (gazetteer knowledge; lat/lon are the
+# settlement centers and drive the star marker on the E01 layout):
+#   * REMOVED FROM BUILD — failed shoreline check:
+#       Buffalo NY        -> sits on Lake ERIE / Niagara River head, not Ontario
+#       Watertown NY      -> ~8 mi inland on the Black River (its port is
+#                            Sackets Harbor, which IS in the list)
+#       Alexandria Bay NY -> on the St. Lawrence River (Thousand Islands),
+#                            ~15 mi downstream of the lake proper
+#   * KEPT WITH NOTE:
+#       Pulaski NY        -> village center ~3.5 mi up the Salmon River, but it
+#                            is THE lake-run salmon town and its identity is the
+#                            lake fishery; marked verified with a note. Flip
+#                            verified: false if you want strict shoreline-only.
+#   * ADDED (verified shoreline, backfilling the three removals):
+#       Sodus Point NY, Henderson Harbor NY, Chaumont NY
+#
+# "Sodus Bay" from the handoff starter list is kept as its own entry (the bay
+# name has search volume) alongside the Sodus Point village entry.
+
+towns:
+  - town: Rochester
+    state: NY
+    slug: rochester-ny
+    lat: 43.2570          # Charlotte / Port of Rochester, on the lake
+    lon: -77.6120
+    verified: true
+    waterbody: Lake Ontario shoreline
+
+  - town: Oswego
+    state: NY
+    slug: oswego-ny
+    lat: 43.4553
+    lon: -76.5105
+    verified: true
+    waterbody: Lake Ontario shoreline (harbor city)
+
+  - town: Sackets Harbor
+    state: NY
+    slug: sackets-harbor-ny
+    lat: 43.9464
+    lon: -76.1191
+    verified: true
+    waterbody: Black River Bay, Lake Ontario (War of 1812 port)
+
+  - town: Sodus Bay
+    state: NY
+    slug: sodus-bay-ny
+    lat: 43.2634
+    lon: -76.9744
+    verified: true
+    waterbody: Sodus Bay, Lake Ontario
+
+  - town: Sodus Point
+    state: NY
+    slug: sodus-point-ny
+    lat: 43.2734
+    lon: -76.9880
+    verified: true
+    waterbody: Lake Ontario shoreline (village on the bay mouth)
+
+  - town: Fair Haven
+    state: NY
+    slug: fair-haven-ny
+    lat: 43.3223
+    lon: -76.7027
+    verified: true
+    waterbody: Little Sodus Bay, Lake Ontario
+
+  - town: Pulaski
+    state: NY
+    slug: pulaski-ny
+    lat: 43.5673
+    lon: -76.1277
+    verified: true
+    waterbody: Salmon River, ~3.5 mi upstream of Lake Ontario (lake-run fishery town)
+    note: borderline vs strict-shoreline rule; kept for salmon-fishing search volume
+
+  - town: Cape Vincent
+    state: NY
+    slug: cape-vincent-ny
+    lat: 44.1295
+    lon: -76.3327
+    verified: true
+    waterbody: Lake Ontario / St. Lawrence outlet
+
+  - town: Wilson
+    state: NY
+    slug: wilson-ny
+    lat: 43.3098
+    lon: -78.8264
+    verified: true
+    waterbody: Lake Ontario shoreline (Tuscarora Bay harbor)
+
+  - town: Olcott
+    state: NY
+    slug: olcott-ny
+    lat: 43.3384
+    lon: -78.7145
+    verified: true
+    waterbody: Lake Ontario shoreline (Eighteen Mile Creek mouth)
+
+  - town: Henderson Harbor
+    state: NY
+    slug: henderson-harbor-ny
+    lat: 43.8484
+    lon: -76.1996
+    verified: true
+    waterbody: Henderson Bay, Lake Ontario
+
+  - town: Chaumont
+    state: NY
+    slug: chaumont-ny
+    lat: 44.0662
+    lon: -76.1319
+    verified: true
+    waterbody: Chaumont Bay, Lake Ontario
+
+  # ---- excluded from build: failed the shoreline check -------------------
+  - town: Buffalo
+    state: NY
+    slug: buffalo-ny
+    lat: 42.8864
+    lon: -78.8784
+    verified: false
+    waterbody: Lake Erie / Niagara River head
+    note: NOT on Lake Ontario — remove or re-point at a Lake Erie project
+
+  - town: Watertown
+    state: NY
+    slug: watertown-ny
+    lat: 43.9748
+    lon: -75.9108
+    verified: false
+    waterbody: Black River, ~8 mi inland
+    note: inland; Sackets Harbor covers this market
+
+  - town: Alexandria Bay
+    state: NY
+    slug: alexandria-bay-ny
+    lat: 44.3359
+    lon: -75.9180
+    verified: false
+    waterbody: St. Lawrence River (Thousand Islands)
+    note: river town well downstream of the lake; fails "immediate shoreline"

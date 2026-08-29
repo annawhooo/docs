@@ -1,0 +1,73 @@
+# Rejection-trigger denylists (handoff §8). Preflight scans every string that
+# can reach a shirt or a listing (design text params, titles, descriptions,
+# tags) case-insensitively and FAILS the build on a hit.
+#
+# The pipeline is typography + simple vectors only, so "no likeness of a real
+# person" is enforced structurally (there is no image input at all); this file
+# guards the text side: names, signatures-as-text, campaign slogans, agency
+# insignia wording.
+
+# Constraint 1 — no name of any real person. Extend freely; matching is
+# whole-word, case-insensitive.
+person_names:
+  - trump
+  - donald trump
+  - potus
+  - biden
+  - vance
+  - obama
+  - harris
+  - trudeau
+  - carney
+  - doug ford
+  - musk
+  - rfk
+
+# Constraint 2 — no trademarked slogans (incl. political campaign slogans).
+slogans:
+  - make america great again
+  - maga
+  - dark maga
+  - america first
+  - let's go brandon
+  - lets go brandon
+  - yes we can
+  - build the wall
+  - drain the swamp
+  - just do it
+  - i'm lovin' it
+
+# Constraint 3 — no official government seals / agency insignia. Patch-styled
+# designs (E08/E09) must not claim to be a real agency or unit.
+insignia_terms:
+  - coast guard
+  - uscg
+  - semper paratus
+  - u.s. navy
+  - us navy
+  - united states navy
+  - u.s. army
+  - us army
+  - department of
+  - national park service
+  - forest service
+  - noaa
+  - official seal
+  - great seal
+
+# Profanity tiers (constraint 4 routing). Matching is whole-word (so "bass"
+# does not trip "ass"). ANY hit => design must not route to Amazon.
+# A "strong" hit additionally requires mature: true on the design.
+profanity_strong:
+  - bitch
+  - fuck
+  - fucking
+  - shit
+  - ass
+  - asshole
+  - goddamn
+profanity_mild:
+  - suck it
+  - sucks
+  - damn
+  - hell

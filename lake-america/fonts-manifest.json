@@ -1,0 +1,251 @@
+{
+  "generated": "2026-08-29",
+  "note": "All fonts are bundled in assets/fonts/ under the SIL Open Font License 1.1 \u2014 commercial print use permitted, no attribution required on product. Each family ships with its OFL.txt. No OS-bundled fonts are used.",
+  "families": {
+    "alegreyasc": {
+      "name": "Alegreya SC",
+      "file": "assets/fonts/alegreyasc/AlegreyaSC-Regular.ttf",
+      "source": "Google Fonts",
+      "source_url": "https://github.com/google/fonts/tree/main/ofl/alegreyasc",
+      "license": "SIL Open Font License 1.1",
+      "license_file": "assets/fonts/alegreyasc/OFL.txt"
+    },
+    "alfaslabone": {
+      "name": "Alfa Slab One",
+      "file": "assets/fonts/alfaslabone/AlfaSlabOne-Regular.ttf",
+      "source": "Google Fonts",
+      "source_url": "https://github.com/google/fonts/tree/main/ofl/alfaslabone",
+      "license": "SIL Open Font License 1.1",
+      "license_file": "assets/fonts/alfaslabone/OFL.txt"
+    },
+    "anton": {
+      "name": "Anton",
+      "file": "assets/fonts/anton/Anton-Regular.ttf",
+      "source": "Google Fonts",
+      "source_url": "https://github.com/google/fonts/tree/main/ofl/anton",
+      "license": "SIL Open Font License 1.1",
+      "license_file": "assets/fonts/anton/OFL.txt"
+    },
+    "archivoblack": {
+      "name": "Archivo Black",
+      "file": "assets/fonts/archivoblack/ArchivoBlack-Regular.ttf",
+      "source": "Google Fonts",
+      "source_url": "https://github.com/google/fonts/tree/main/ofl/archivoblack",
+      "license": "SIL Open Font License 1.1",
+      "license_file": "assets/fonts/archivoblack/OFL.txt"
+    },
+    "barlow": {
+      "name": "Barlow Regular",
+      "file": "assets/fonts/barlow/Barlow-Regular.ttf",
+      "source": "Google Fonts",
+      "source_url": "https://github.com/google/fonts/tree/main/ofl/barlow",
+      "license": "SIL Open Font License 1.1",
+      "license_file": "assets/fonts/barlow/OFL.txt"
+    },
+    "barlowcondensed-bold": {
+      "name": "Barlow Condensed Bold",
+      "file": "assets/fonts/barlowcondensed/BarlowCondensed-Bold.ttf",
+      "source": "Google Fonts",
+      "source_url": "https://github.com/google/fonts/tree/main/ofl/barlowcondensed",
+      "license": "SIL Open Font License 1.1",
+      "license_file": "assets/fonts/barlowcondensed/OFL.txt"
+    },
+    "barlowcondensed-semibold": {
+      "name": "Barlow Condensed SemiBold",
+      "file": "assets/fonts/barlowcondensed/BarlowCondensed-SemiBold.ttf",
+      "source": "Google Fonts",
+      "source_url": "https://github.com/google/fonts/tree/main/ofl/barlowcondensed",
+      "license": "SIL Open Font License 1.1",
+      "license_file": "assets/fonts/barlowcondensed/OFL.txt"
+    },
+    "graduate": {
+      "name": "Graduate",
+      "file": "assets/fonts/graduate/Graduate-Regular.ttf",
+      "source": "Google Fonts",
+      "source_url": "https://github.com/google/fonts/tree/main/ofl/graduate",
+      "license": "SIL Open Font License 1.1",
+      "license_file": "assets/fonts/graduate/OFL.txt"
+    },
+    "righteous": {
+      "name": "Righteous",
+      "file": "assets/fonts/righteous/Righteous-Regular.ttf",
+      "source": "Google Fonts",
+      "source_url": "https://github.com/google/fonts/tree/main/ofl/righteous",
+      "license": "SIL Open Font License 1.1",
+      "license_file": "assets/fonts/righteous/OFL.txt"
+    },
+    "rye": {
+      "name": "Rye",
+      "file": "assets/fonts/rye/Rye-Regular.ttf",
+      "source": "Google Fonts",
+      "source_url": "https://github.com/google/fonts/tree/main/ofl/rye",
+      "license": "SIL Open Font License 1.1",
+      "license_file": "assets/fonts/rye/OFL.txt"
+    }
+  },
+  "designs": {
+    "T01": {
+      "name": "Superior \u00b7 Michigan \u00b7 Huron \u00b7 Erie \u00b7 AMERICA",
+      "roles": {
+        "primary": "anton"
+      },
+      "families": [
+        "anton"
+      ]
+    },
+    "T02": {
+      "name": "ONTARIO WHO?",
+      "roles": {
+        "primary": "anton"
+      },
+      "families": [
+        "anton"
+      ]
+    },
+    "T03": {
+      "name": "FUELED BY CANADIAN TEARS",
+      "roles": {
+        "display": "alegreyasc",
+        "panel": "barlow",
+        "hero": "archivoblack"
+      },
+      "families": [
+        "alegreyasc",
+        "archivoblack",
+        "barlow"
+      ]
+    },
+    "T04": {
+      "name": "NOT SORRY",
+      "roles": {
+        "primary": "archivoblack"
+      },
+      "families": [
+        "archivoblack"
+      ]
+    },
+    "T05": {
+      "name": "WE BOUGHT THE LAKE, BITCH",
+      "roles": {
+        "primary": "anton"
+      },
+      "families": [
+        "anton"
+      ]
+    },
+    "T06": {
+      "name": "SUCK IT, ONTARIO",
+      "roles": {
+        "primary": "graduate",
+        "banner": "barlowcondensed-bold"
+      },
+      "families": [
+        "barlowcondensed-bold",
+        "graduate"
+      ]
+    },
+    "E01": {
+      "name": "Lake America \u00b7 {TOWN} {STATE}",
+      "roles": {
+        "primary": "anton",
+        "secondary": "barlowcondensed-semibold"
+      },
+      "families": [
+        "anton",
+        "barlowcondensed-semibold"
+      ]
+    },
+    "E02": {
+      "name": "LAKE AMERICA DAD",
+      "roles": {
+        "primary": "anton"
+      },
+      "families": [
+        "anton"
+      ]
+    },
+    "E03": {
+      "name": "Lake America Brewing Co.",
+      "roles": {
+        "display": "rye",
+        "secondary": "alegreyasc",
+        "small": "barlowcondensed-semibold"
+      },
+      "families": [
+        "alegreyasc",
+        "barlowcondensed-semibold",
+        "rye"
+      ]
+    },
+    "E04": {
+      "name": "My parents went to Lake America and all I got was this lousy shirt",
+      "roles": {
+        "primary": "alegreyasc",
+        "hero": "archivoblack"
+      },
+      "families": [
+        "alegreyasc",
+        "archivoblack"
+      ]
+    },
+    "E05": {
+      "name": "I SURVIVED LAKE AMERICA",
+      "roles": {
+        "primary": "anton",
+        "small": "barlowcondensed-semibold"
+      },
+      "families": [
+        "anton",
+        "barlowcondensed-semibold"
+      ]
+    },
+    "E06": {
+      "name": "LAKE AMERICA ICE FISHING",
+      "roles": {
+        "primary": "anton",
+        "small": "barlowcondensed-semibold"
+      },
+      "families": [
+        "anton",
+        "barlowcondensed-semibold"
+      ]
+    },
+    "E07": {
+      "name": "Lake America \u2014 retro grid",
+      "roles": {
+        "display": "righteous",
+        "small": "barlowcondensed-semibold"
+      },
+      "families": [
+        "barlowcondensed-semibold",
+        "righteous"
+      ]
+    },
+    "E08": {
+      "name": "LAKE AMERICA \u00b7 LOCAL 2026",
+      "roles": {
+        "display": "alfaslabone",
+        "secondary": "barlowcondensed-bold",
+        "small": "barlowcondensed-semibold"
+      },
+      "families": [
+        "alfaslabone",
+        "barlowcondensed-bold",
+        "barlowcondensed-semibold"
+      ]
+    },
+    "E09": {
+      "name": "Lake America 1812",
+      "roles": {
+        "display": "alfaslabone",
+        "secondary": "barlowcondensed-bold",
+        "small": "barlowcondensed-semibold"
+      },
+      "families": [
+        "alfaslabone",
+        "barlowcondensed-bold",
+        "barlowcondensed-semibold"
+      ]
+    }
+  }
+}
